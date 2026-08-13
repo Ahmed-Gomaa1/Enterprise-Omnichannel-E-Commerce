@@ -51,7 +51,7 @@ Event Hubs ──► Structured Streaming ┘                                   
 | **Automation** | Runs the pipeline daily, zero human intervention | GitHub, Databricks Workflows |
 | **Analytics** | Turns clean data into decisions | Databricks SQL, Power BI, Azure Managed Grafana |
 
-Full diagrams and design rationale: [`docs/02_Technical_Architecture.md`](docs/02_Technical_Architecture.md)
+Full diagrams and design rationale: [`Docs/02_Technical_Architecture.md`](Docs/02_Technical_Architecture.md)
 
 ---
 
@@ -82,7 +82,7 @@ Gold layer follows a **Kimball-style star schema**, built in dbt and materialize
 | **Facts** | `fact_orders`, `fact_order_items`, `fact_clickstream` |
 | **Marts** | `mart_daily_revenue`, `mart_customer_lifetime_value`, `mart_marketing_funnel` |
 
-Full column-level data dictionary and ERD: [`docs/03_dbt_Transformation_and_Lineage.md`](docs/03_dbt_Transformation_and_Lineage.md)
+Full column-level data dictionary and ERD: [`Docs/03_dbt_Transformation_and_Lineage.md`](Docs/03_dbt_Transformation_and_Lineage.md)
 
 ---
 
@@ -120,7 +120,7 @@ On every merge to `main`, `wf_dbt_cicd_pipeline` runs:
 
 - **37 automated dbt tests**: primary-key uniqueness/not-null, referential integrity (`relationships`) on every fact→dimension foreign key, and business-logic validation (`accepted_values`).
 - **`-1` Unknown Customer pattern**: anonymous clickstream events are preserved (not dropped) via a synthetic `dim_customers` record, keeping 100% referential integrity without losing data.
-- Full testing framework: [`docs/03_dbt_Transformation_and_Lineage.md`](docs/03_dbt_Transformation_and_Lineage.md#5-data-quality--testing-framework)
+- Full testing framework: [`Docs/03_dbt_Transformation_and_Lineage.md`](Docs/03_dbt_Transformation_and_Lineage.md#5-data-quality--testing-framework)
 
 ---
 
@@ -128,9 +128,9 @@ On every merge to `main`, `wf_dbt_cicd_pipeline` runs:
 
 | Doc | Contents |
 |---|---|
-| [`docs/01_project_pitch.md`](docs/01_project_pitch.md) | Business case, cost breakdown, value proposition |
-| [`docs/02_Technical_Architecture.md`](docs/02_Technical_Architecture.md) | Full architecture, ingestion/security/DR/scalability design |
-| [`docs/03_dbt_Transformation_and_Lineage.md`](docs/03_dbt_Transformation_and_Lineage.md) | Gold layer modeling, column-level data dictionary, test framework |
+| [`Docs/01_project_pitch.md`](Docs/01_project_pitch.md) | Business case, cost breakdown, value proposition |
+| [`Docs/02_Technical_Architecture.md`](Docs/02_Technical_Architecture.md) | Full architecture, ingestion/security/DR/scalability design |
+| [`Docs/03_dbt_Transformation_and_Lineage.md`](Docs/03_dbt_Transformation_and_Lineage.md) | Gold layer modeling, column-level data dictionary, test framework |
 
 ---
 
