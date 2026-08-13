@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: silver
+    catalog: dbw_ecommerce_lakehouse_01
+    schema: silver
+    tables:
+      - name: customers
+      - name: products
+      - name: orders
+      - name: order_items
+      - name: payments
+      - name: clickstream_events

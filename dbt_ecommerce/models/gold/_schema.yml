@@ -1,0 +1,176 @@
+version: 2
+
+models:
+  # ==========================================
+  # DIMENSION TABLES
+  # ==========================================
+  
+  - name: dim_customers
+    description: "Customer dimension table containing demographic, geographic, and segmentation data."
+    columns:
+      - name: customer_id
+        description: "Unique primary key for the customer."
+        tests:
+          - unique
+          - not_null
+      - name: email
+        description: "Customer email address (lowercased and trimmed)."
+        tests:
+          - not_null
+      - name: loyalty_tier
+        description: "Customer loyalty tier (e.g., Bronze, Silver, Gold, Platinum)."
+        tests:
+          - accepted_values:
+              values: ['BRONZE', 'SILVER', 'GOLD', 'PLATINUM']
+
+  - name: dim_products
+    description: "Product dimension table containing catalog details, pricing, and inventory levels."
+    columns:
+      - name: product_id
+        description: "Unique primary key for the product."
+        tests:
+          - unique
+          - not_null
+      - name: unit_price
+        description: "Current selling price of the product."
+        tests:
+          - not_null
+          # Optional: Requires dbt_expectations package
+          # - dbt_expectations.expect_column_values_to_be_greater_than_or_equal_to:
+          #     value: 0
+
+  - name: dim_date
+    description: "Calendar dimension table (date spine) for time-series analysis and YoY/MoM reporting."
+    columns:
+      - name: date_key
+        description: "Integer representation of the date (YYYYMMDD)."
+        tests:
+          - unique
+          - not_null
+      - name: date_day
+        description: "Standard date format."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_payment_methods
+    description: "Normalized payment method dimension table."
+    columns:
+      - name: payment_method_id
+        description: "Surrogate key (MD5 hash) for the payment method."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_channels
+    description: "Sales channel dimension table (Digital vs. Physical)."
+    columns:
+      - name: channel_id
+        description: "Surrogate key (MD5 hash) for the sales channel."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_utm_campaigns
+    description: "Marketing attribution dimension table for UTM parameters and campaign tracking."
+    columns:
+      - name: campaign_id
+        description: "Surrogate key (MD5 hash) for the marketing campaign."
+        tests:
+          - unique
+          - not_null
+
+  # ==========================================
+  # FACT TABLES
+  # ==========================================
+
+  - name: fact_orders
+    description: "Order header fact table capturing financial, operational, and fulfillment metrics per order."
+    columns:
+      - name: order_id
+        description: "Unique primary key for the order."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Foreign key to dim_customers."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: date_key
+        description: "Foreign key to dim_date."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: payment_method_id
+        description: "Foreign key to dim_payment_methods."
+        tests:
+          - relationships:
+              to: ref('dim_payment_methods')
+              field: payment_method_id
+      - name: total_amount
+        description: "Total monetary value of the order."
+        tests:
+          - not_null
+          # Optional: Requires dbt_expectations package
+          # - dbt_expectations.expect_column_values_to_be_greater_than_or_equal_to:
+          #     value: 0
+
+  - name: fact_order_items
+    description: "Order line-item fact table for granular product-level sales and basket analysis."
+    columns:
+      - name: item_id
+        description: "Unique primary key for the order line item."
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Foreign key to fact_orders."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('fact_orders')
+              field: order_id
+      - name: product_id
+        description: "Foreign key to dim_products."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      - name: quantity
+        description: "Number of units purchased in this line item."
+        tests:
+          - not_null
+          # Optional: Requires dbt_expectations package
+          # - dbt_expectations.expect_column_values_to_be_greater_than_or_equal_to:
+          #     value: 1
+
+  - name: fact_clickstream
+    description: "Clickstream event fact table capturing user behavior, session data, and marketing attribution."
+    columns:
+      - name: event_id
+        description: "Unique primary key for the clickstream event."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Foreign key to dim_customers."
+        tests:
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: campaign_id
+        description: "Foreign key to dim_utm_campaigns."
+        tests:
+          - relationships:
+              to: ref('dim_utm_campaigns')
+              field: campaign_id
+      - name: event_count
+        description: "Event counter (always 1 for event grain)."
+        tests:
+          - not_null
