@@ -15,8 +15,6 @@ A fully serverless, 100% cloud-native lakehouse on Azure that unifies transactio
 - [Tech Stack](#tech-stack)
 - [Data Model](#data-model)
 - [Cost Breakdown](#cost-breakdown)
-- [Repository Structure](#repository-structure)
-- [Getting Started](#getting-started)
 - [CI/CD](#cicd)
 - [Data Quality](#data-quality)
 - [Documentation](#documentation)
