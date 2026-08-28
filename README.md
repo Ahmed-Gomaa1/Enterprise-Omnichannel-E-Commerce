@@ -1,6 +1,6 @@
 # SMB Data Lakehouse in a Box
 
-**Enterprise-grade E-Commerce Data Lakehouse, zero infrastructure to manage, ~$50/month.**
+**Enterprise-grade E-Commerce Data Lakehouse, zero infrastructure to manage, ~$90–115/month.**
 
 A fully serverless, 100% cloud-native lakehouse on Azure that unifies transactional (PostgreSQL) and behavioral (clickstream) data into a single, tested, BI-ready source of truth — built and operated entirely from a laptop.
 
@@ -28,7 +28,7 @@ SMBs generate the same kind of valuable data as enterprises — sales, inventory
 
 | Barrier | Enterprise Cost | This Project |
 |---|---|---|
-| Data warehouse | $1,000s/month | ~$50/month |
+| Data warehouse | $1,000s/month | ~$90–115/month |
 | Infrastructure team | Dedicated headcount | Zero — one engineer, one laptop |
 | Hardware | CapEx + maintenance | None — fully managed PaaS |
 
