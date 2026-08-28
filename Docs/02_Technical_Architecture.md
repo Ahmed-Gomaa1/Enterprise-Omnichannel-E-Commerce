@@ -7,7 +7,7 @@
 | **Architecture Pattern** | Medallion (Bronze / Silver / Gold) |
 | **Cloud Provider** | Microsoft Azure |
 | **Target Audience** | SMB Engineering & Data Teams |
-| **Estimated Monthly Cost** | ~$50 USD |
+| **Estimated Monthly Cost** | ~$90–115 USD |
 
 ---
 
@@ -20,7 +20,7 @@ SMB e-commerce operators run on two disconnected sources of truth:
 
 Without a unifying layer, these live in silos: finance reports from one system, marketing attribution from another (if at all), and nobody can answer the question that actually drives revenue — *"which browsing behavior converts, and which doesn't?"*
 
-Enterprise data platforms solve this with lakehouse architectures, but they're typically built assuming enterprise budgets: always-on clusters, dedicated data engineering teams, six-figure annual infrastructure spend. **That assumption is the actual problem this document solves.** The architecture below delivers the same analytical capability — unified batch + streaming, tested transformations, star-schema BI — re-engineered around a serverless-only constraint set, at **~$50/month**.
+Enterprise data platforms solve this with lakehouse architectures, but they're typically built assuming enterprise budgets: always-on clusters, dedicated data engineering teams, six-figure annual infrastructure spend. **That assumption is the actual problem this document solves.** The architecture below delivers the same analytical capability — unified batch + streaming, tested transformations, star-schema BI — re-engineered around a serverless-only constraint set, at **~$90–115/month**.
 
 ---
 
@@ -243,7 +243,7 @@ All-purpose interactive clusters are explicitly excluded — they bill by the ho
 | Azure Data Factory (pipeline runs, daily) | ~$3 |
 | Databricks Serverless SQL + Job Clusters | ~$12 |
 | Azure Managed Grafana (free tier where eligible) | ~$0–2 |
-| **Total** | **~$48–50** |
+| **Total** | **~$90–115** |
 
 > Actual costs scale with data volume and query concurrency — figures assume a low-to-mid traffic SMB storefront (roughly under 5M clickstream events/month).
 
